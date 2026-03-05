@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hallucination Guard</title>
+  <style>
+    body {
+      width: 350px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      padding: 16px;
+      background-color: #ffffff;
+      color: #171717;
+    }
+    h1 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .subtitle {
+      font-size: 12px;
+      color: #737373;
+      margin-bottom: 16px;
+    }
+    .input-group {
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #404040;
+    }
+    select, textarea, input {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #e5e5e5;
+      border-radius: 6px;
+      font-size: 13px;
+      box-sizing: border-box;
+      background: #fafafa;
+    }
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+      font-family: inherit;
+    }
+    button {
+      width: 100%;
+      background-color: #000000;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    button:hover {
+      opacity: 0.9;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .result {
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 8px;
+      background-color: #f5f5f5;
+      display: none;
+    }
+    .result.visible {
+      display: block;
+    }
+    .score {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .high-score { color: #10b981; }
+    .med-score { color: #f59e0b; }
+    .low-score { color: #ef4444; }
+    
+    .loading {
+      display: none;
+      text-align: center;
+      margin-top: 10px;
+      font-size: 12px;
+      color: #737373;
+    }
+    .loading.visible { display: block; }
+
+    .settings-toggle {
+      font-size: 11px;
+      color: #737373;
+      text-decoration: underline;
+      cursor: pointer;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+    .settings-panel {
+      display: none;
+      padding: 10px;
+      background: #f0f0f0;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .settings-panel.visible { display: block; }
+  </style>
+</head>
+<body>
+  <h1>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+    AI.Now Guard
+  </h1>
+  <p class="subtitle">Real-time Hallucination Detection</p>
+
+  <div class="settings-toggle" id="toggleSettings">Configure Provider ▾</div>
+  <div class="settings-panel" id="settingsPanel">
+    <div class="input-group">
+      <label>Provider</label>
+      <select id="provider">
+        <option value="ollama">Ollama (Local)</option>
+        <option value="google">Google Gemini</option>
+        <option value="openai">OpenAI</option>
+        <option value="openrouter">OpenRouter</option>
+      </select>
+    </div>
+    <div class="input-group" id="modelGroup">
+      <label>Model</label>
+      <input type="text" id="model" value="medllama2" placeholder="e.g. medllama2">
+    </div>
+    <div class="input-group" id="apiKeyGroup" style="display:none;">
+      <label>API Key</label>
+      <input type="password" id="apiKey" placeholder="Enter API Key">
+    </div>
+  </div>
+
+  <div class="input-group">
+    <label>Content to Verify</label>
+    <textarea id="prompt" placeholder="Select text on page to auto-fill..."></textarea>
+  </div>
+
+  <button id="verifyBtn">Verify Content</button>
+
+  <div class="loading" id="loading">
+    Analyzing with AI...
+  </div>
+
+  <div class="result" id="result">
+    <div class="score" id="scoreDisplay">--%</div>
+    <p style="font-size: 12px; color: #525252; margin: 0;">Trust Score</p>
+    <div style="margin-top: 10px; font-size: 13px; line-height: 1.4;" id="textDisplay"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
